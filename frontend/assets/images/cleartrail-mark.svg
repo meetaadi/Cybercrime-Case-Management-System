@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Cleartrail mark">
+  <rect x="1" y="1" width="46" height="46" rx="3" fill="#242321"/>
+  <path d="M31.5 12.5H23a11.5 11.5 0 1 0 0 23h8.5" fill="none" stroke="#f2eee5" stroke-width="3" stroke-linecap="square"/>
+  <path d="M25 24h8.5l5-5" fill="none" stroke="#bd9658" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="38.5" cy="18.5" r="2.5" fill="#bd9658"/>
+  <path d="M25 24h4" stroke="#f2eee5" stroke-width="2.5" stroke-linecap="square"/>
+</svg>

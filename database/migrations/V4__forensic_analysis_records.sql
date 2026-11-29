@@ -1,0 +1,26 @@
+-- Append-only forensic examination and report drafts; originals remain in their evidence vault.
+CREATE TABLE IF NOT EXISTS forensic_analysis (
+    analysis_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    public_id BINARY(16) NOT NULL,
+    case_id BIGINT UNSIGNED NOT NULL,
+    analyst_id BIGINT UNSIGNED NOT NULL,
+    observation TEXT NOT NULL,
+    interpretation TEXT NOT NULL,
+    conclusion TEXT NOT NULL,
+    tool_name VARCHAR(160) NOT NULL,
+    tool_version VARCHAR(80) NOT NULL,
+    workflow_status VARCHAR(24) NOT NULL DEFAULT 'DRAFT',
+    created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    submitted_at TIMESTAMP(6) NULL,
+    reviewed_by BIGINT UNSIGNED NULL,
+    reviewed_at TIMESTAMP(6) NULL,
+    review_note VARCHAR(2000) NULL,
+    PRIMARY KEY (analysis_id),
+    UNIQUE KEY uq_forensic_analysis_public_id (public_id),
+    KEY ix_forensic_analysis_case_time (case_id, created_at),
+    KEY ix_forensic_analysis_review (workflow_status, created_at),
+    CONSTRAINT fk_analysis_case FOREIGN KEY (case_id) REFERENCES cyber_case(case_id),
+    CONSTRAINT fk_analysis_analyst FOREIGN KEY (analyst_id) REFERENCES app_user(user_id),
+    CONSTRAINT fk_analysis_reviewer FOREIGN KEY (reviewed_by) REFERENCES app_user(user_id),
+    CONSTRAINT ck_forensic_analysis_status CHECK (workflow_status IN ('DRAFT','PENDING_REVIEW','APPROVED','RETURNED'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
